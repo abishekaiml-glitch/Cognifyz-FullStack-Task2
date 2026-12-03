@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Student Registration</title>
+</head>
+<script>
+function validateForm() {
+
+    let name = document.querySelector('[name="name"]').value.trim();
+    let email = document.querySelector('[name="email"]').value.trim();
+    let phone = document.querySelector('[name="phone"]').value.trim();
+    let age = Number(document.querySelector('[name="age"]').value);
+    let gender = document.querySelector('[name="gender"]').value;
+    let course = document.querySelector('[name="course"]').value;
+    let college = document.querySelector('[name="college"]').value.trim();
+
+    if (!/^[a-zA-Z ]{3,}$/.test(name)) {
+        alert("Enter a valid name!");
+        return false;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert("Enter a valid email!");
+        return false;
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("Enter a valid 10-digit phone number!");
+        return false;
+    }
+
+    if (!Number.isInteger(age) || age < 16 || age > 60) {
+        alert("Age must be between 16 and 60!");
+        return false;
+    }
+
+    if (!gender || !course) {
+        alert("Please select gender and course!");
+        return false;
+    }
+
+    if (college.length < 3) {
+        alert("Enter a valid college name!");
+        return false;
+    }
+
+    alert("All details are valid!");
+
+    return true;
+}
+</script>
+<body style="font-family: Arial; background: #eef2f7; margin: 0; padding: 30px;">
+
+    <div style="max-width: 550px; margin: auto; background: white;
+                padding: 30px; border-radius: 15px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+
+        <h1 style="text-align: center; color: #2563eb;">
+            Cognifyz Technologies
+        </h1>
+
+        <h2 style="text-align: center; color: #333;">
+            Student Registration
+        </h2>
+
+        <% if (error) { %>
+
+    <div style="background: #fee2e2;
+                color: #b91c1c;
+                padding: 12px;
+                border-radius: 8px;
+                margin-bottom: 15px;">
+        <%= error %>
+    </div>
+
+<% } %>
+        <form action="/submit" method="POST" onsubmit="return validateForm()">
+
+            <label>Full Name</label><br>
+            <input type="text" name="name" required
+                placeholder="Enter your full name"
+                style="width: 95%; padding: 10px; margin: 10px 0 15px;">
+            <br>
+
+            <label>Email Address</label><br>
+            <input type="email" name="email" required
+                placeholder="Enter your email"
+                style="width: 95%; padding: 10px; margin: 10px 0 15px;">
+            <br>
+
+            <label>Phone Number</label><br>
+            <input type="tel" name="phone" required
+                placeholder="Enter 10-digit phone number"
+                style="width: 95%; padding: 10px; margin: 10px 0 15px;">
+            <br>
+
+            <label>Age</label><br>
+            <input type="number" name="age" required
+                placeholder="Enter your age"
+                style="width: 95%; padding: 10px; margin: 10px 0 15px;">
+            <br>
+
+            <label>Gender</label><br>
+            <select name="gender" required
+                style="width: 100%; padding: 10px; margin: 10px 0 15px;">
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+            <br>
+
+            <label>Course</label><br>
+            <select name="course" required
+                style="width: 100%; padding: 10px; margin: 10px 0 15px;">
+                <option value="">Select Course</option>
+                <option value="Full Stack Development">Full Stack Development</option>
+                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Machine Learning">Machine Learning</option>
+            </select>
+            <br>
+
+            <label>College Name</label><br>
+            <input type="text" name="college" required
+                placeholder="Enter your college"
+                style="width: 95%; padding: 10px; margin: 10px 0 20px;">
+            <br>
+
+            <button type="submit"
+                style="width: 100%; padding: 13px;
+                background: #2563eb; color: white;
+                border: none; border-radius: 7px;
+                font-size: 16px; cursor: pointer;">
+                Register Now
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
